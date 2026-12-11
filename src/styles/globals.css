@@ -162,6 +162,16 @@
 	--primary-text: var(--primary-600);
 	--secondary-text: var(--secondary-600);
 
+	/*
+	 * The same problem from the other side: white text on a danger fill. White on
+	 * #f31260 is 4.14:1, so a solid danger surface that carries text (a button, an
+	 * alert, the active page, a sent bubble) uses this step, 6.06:1. Fills without text,
+	 * such as a slider range or a progress bar, keep the vivid tone. Danger is the only
+	 * tone that needs this: white on primary and secondary, and black on success and
+	 * warning, already pass.
+	 */
+	--danger-solid: var(--danger-600);
+
 	/* shadcn calls this destructive. It is danger, at the step that is legible as text. */
 	--destructive: var(--danger-text);
 	--destructive-foreground: var(--danger-foreground);
@@ -309,8 +319,14 @@
 	--danger: #f31260;
 	--danger-foreground: #ffffff;
 
-	/* On black the vivid steps clear 4.5:1 already, so text uses the tone itself. */
-	--danger-text: var(--danger);
+	/*
+	 * On black the vivid steps clear 4.5:1 already, so text uses the tone itself.
+	 * Danger is the exception. #f31260 is 5.07:1 on black, but only 4.38:1 on its own
+	 * danger-50 wash and 4.27:1 on content1. The 500 step (#f54180) is 5.14:1 and 5.02:1.
+	 */
+	--danger-text: var(--danger-500);
+	/* The scale runs the other way in dark mode, so #c20e4d is the 300 step here. */
+	--danger-solid: var(--danger-300);
 	--warning-text: var(--warning);
 	--success-text: var(--success);
 	--primary-text: var(--primary-600);
@@ -372,6 +388,9 @@
 	--motion-press-scale: 0.97;
 	/* The opacity an interactive element fades to on hover. */
 	--motion-hover-opacity: 0.8;
+	/* One sweep of the skeleton's shimmer. A loop, not a transition, so it has no
+	   counterpart in tokens.ts. */
+	--motion-shimmer: 2s;
 }
 
 @keyframes ripple {
@@ -495,6 +514,7 @@
 	--color-danger-900: var(--danger-900);
 
 	--color-danger-text: var(--danger-text);
+	--color-danger-solid: var(--danger-solid);
 	--color-warning-text: var(--warning-text);
 	--color-success-text: var(--success-text);
 	--color-primary-text: var(--primary-text);

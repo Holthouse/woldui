@@ -92,7 +92,7 @@ const buttonVariants = cva(
       { variant: ["solid", "default"], tone: "secondary", class: "bg-secondary text-secondary-foreground hover:opacity-[var(--motion-hover-opacity)]" },
       { variant: ["solid", "default"], tone: "success", class: "bg-success text-success-foreground hover:opacity-[var(--motion-hover-opacity)]" },
       { variant: ["solid", "default"], tone: "warning", class: "bg-warning text-warning-foreground hover:opacity-[var(--motion-hover-opacity)]" },
-      { variant: ["solid", "default"], tone: "danger", class: "bg-danger text-danger-foreground hover:opacity-[var(--motion-hover-opacity)]" },
+      { variant: ["solid", "default"], tone: "danger", class: "bg-danger-solid text-danger-foreground hover:opacity-[var(--motion-hover-opacity)]" },
 
       // --- flat (tinted) — the signature HeroUI look ---------------------------
       { variant: "flat", tone: "default", class: "bg-default-100 text-default-700 hover:bg-default-200" },
@@ -137,7 +137,7 @@ const buttonVariants = cva(
       { variant: "shadow", tone: "secondary", class: "bg-secondary text-secondary-foreground shadow-lg shadow-secondary/40 hover:opacity-[var(--motion-hover-opacity)]" },
       { variant: "shadow", tone: "success", class: "bg-success text-success-foreground shadow-lg shadow-success/40 hover:opacity-[var(--motion-hover-opacity)]" },
       { variant: "shadow", tone: "warning", class: "bg-warning text-warning-foreground shadow-lg shadow-warning/40 hover:opacity-[var(--motion-hover-opacity)]" },
-      { variant: "shadow", tone: "danger", class: "bg-danger text-danger-foreground shadow-lg shadow-danger/40 hover:opacity-[var(--motion-hover-opacity)]" },
+      { variant: "shadow", tone: "danger", class: "bg-danger-solid text-danger-foreground shadow-lg shadow-danger/40 hover:opacity-[var(--motion-hover-opacity)]" },
 
       // --- link ----------------------------------------------------------------
       { variant: "link", tone: "default", class: "text-foreground" },
@@ -150,7 +150,7 @@ const buttonVariants = cva(
       // --- legacy shadcn names -------------------------------------------------
       // `secondary` and `destructive` carry their own colour, so they ignore `color`.
       { variant: "secondary", class: "bg-default-100 text-default-800 hover:bg-default-200" },
-      { variant: "destructive", class: "bg-danger text-danger-foreground hover:opacity-[var(--motion-hover-opacity)]" },
+      { variant: "destructive", class: "bg-danger-solid text-danger-foreground hover:opacity-[var(--motion-hover-opacity)]" },
     ],
 
     defaultVariants: {

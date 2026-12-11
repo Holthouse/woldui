@@ -110,7 +110,7 @@ const cursorFill = {
   secondary: "bg-secondary",
   success: "bg-success",
   warning: "bg-warning",
-  danger: "bg-danger",
+  danger: "bg-danger-solid",
 } as const
 
 const activeText = {

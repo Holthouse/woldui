@@ -7,8 +7,7 @@ import { cn } from "cn"
  * shape, as they do in HeroUI. Its highlight sweeps across it on a loop. The sweep here is a 200%-wide gradient whose background-position runs across the block
  * on the `tw-shimmer` keyframe that shadcn.css already defines, so no keyframe is added.
  *
- * The loop length is `--motion-shimmer`, falling back to HeroUI's 2s. That variable is
- * not in globals.css yet; see the note in the PR.
+ * The loop length is the `--motion-shimmer` token in globals.css, HeroUI's 2s.
  *
  * Reduced motion removes the sweep rather than freezing it. A frozen highlight sits at
  * an arbitrary point on the block and reads as a stray shape, so the block stays a plain
@@ -22,7 +21,7 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
         "relative overflow-hidden bg-content3 dark:bg-content2",
         "before:absolute before:inset-0 before:content-['']",
         "before:bg-[linear-gradient(90deg,transparent_25%,var(--content4)_50%,transparent_75%)] before:bg-[length:200%_100%]",
-        "before:animate-[tw-shimmer_var(--motion-shimmer,2s)_linear_infinite]",
+        "before:animate-[tw-shimmer_var(--motion-shimmer)_linear_infinite]",
         "motion-reduce:before:hidden",
         className
       )}
