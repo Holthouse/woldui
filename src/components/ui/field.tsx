@@ -106,7 +106,10 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-input/40 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/30 *:data-[slot=field]:p-2 dark:has-data-checked:bg-primary/10",
+        // Choice-card look, matching HeroUI's checkbox and radio cards: a 2px rounded
+        // border that takes the primary tone and a primary wash once its control is
+        // checked. `data-state` is what Radix sets; `data-checked` is not a variant here.
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 motion-reduce:transition-none has-[>[data-slot=field]]:rounded-[calc(var(--radius)*0.6)] has-[>[data-slot=field]]:border-2 has-[>[data-slot=field]]:border-default-200 has-[>[data-slot=field]]:transition-[background-color,border-color] has-[>[data-slot=field]]:duration-[var(--motion-fast)] has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-default-100 has-[>[data-slot=field]]:has-[[data-state=checked]]:border-primary has-[>[data-slot=field]]:has-[[data-state=checked]]:bg-primary-50 has-[>[data-slot=field]]:has-[:focus-visible]:outline-ring has-[>[data-slot=field]]:has-[:focus-visible]:outline-2 has-[>[data-slot=field]]:has-[:focus-visible]:outline-offset-2 *:data-[slot=field]:p-3",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
         className
       )}
