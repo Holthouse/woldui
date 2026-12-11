@@ -97,7 +97,13 @@ export const Hoverable: Story = {
 }
 
 export const Pressable: Story = {
-  args: { isPressable: true, children: "Press me", tabIndex: 0, role: "button" },
+  render: () => (
+    <Card asChild isPressable className="w-64 p-3">
+      <button type="button" onClick={() => {}}>
+        Press this card
+      </button>
+    </Card>
+  ),
 }
 
 export const Blurred: Story = {

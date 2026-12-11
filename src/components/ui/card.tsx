@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import { Slot } from "radix-ui"
 
 /*
  * RETHEMED to the HeroUI v2 visual language. See docs/guidelines.md#theme.
@@ -15,8 +16,11 @@ import { cn } from "cn"
  *   `default` keeps the 20px it has always had, because Calendar, Attachment and
  *   Questionnaire read this spacing through `data-slot` and their look depends on it.
  *   `sm` is the 12px that matches HeroUI's padding.
- * - `isPressable` is a press (scale), not HeroUI's `data-pressed` scale, which the
- *   theme already drives from `--motion-press-scale`.
+ * - `isPressable` only styles the card: a pointer cursor, a press scale and the Button
+ *   focus ring. It does not make the card focusable or clickable. The interactive
+ *   element has to come from `asChild`, so render the card as a `<button>` or `<a>`.
+ *   HeroUI renders a pressable card as a button, which is why this is a prop of the
+ *   element rather than of the div.
  * - A disabled card is `inert`: its contents leave the tab order and the accessibility
  *   tree, as a disabled control's would. The faded contents pass the axe story check
  *   only in that state.
@@ -51,7 +55,7 @@ const cardVariants = cva(
         false: "",
       },
       isPressable: {
-        true: "cursor-pointer active:scale-[var(--motion-press-scale)] motion-reduce:active:scale-100",
+        true: "cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[var(--motion-press-scale)] motion-reduce:active:scale-100",
         false: "",
       },
       isBlurred: {
@@ -81,6 +85,7 @@ const cardVariants = cva(
 
 function Card({
   className,
+  asChild = false,
   size = "default",
   shadow,
   radius,
@@ -92,11 +97,14 @@ function Card({
   ...props
 }: React.ComponentProps<"div"> &
   Omit<VariantProps<typeof cardVariants>, "isDisabled"> & {
+    asChild?: boolean
     size?: "default" | "sm"
     isDisabled?: boolean
   }) {
+  const Comp = asChild ? Slot.Root : "div"
+
   return (
-    <div
+    <Comp
       data-slot="card"
       data-size={size}
       inert={isDisabled || undefined}
