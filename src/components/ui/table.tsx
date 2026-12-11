@@ -31,7 +31,7 @@ function Table({
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto rounded-lg bg-content1 shadow-small"
+      className="relative w-full overflow-x-auto rounded-lg bg-content1 p-4 shadow-small"
     >
       <table
         data-slot="table"
@@ -71,7 +71,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "bg-default-100/60 font-medium [&>tr]:last:border-b-0",
+        "bg-default-100 font-medium [&>tr]:last:border-b-0",
         className
       )}
       {...props}
@@ -84,7 +84,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "transition-colors duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] hover:bg-default-100 has-aria-expanded:bg-default-100 data-[state=selected]:bg-default-200 group-data-[striped=true]/table:odd:bg-default-100/60 group-data-[striped=true]/table:data-[state=selected]:bg-default-200",
+        "transition-colors duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] hover:bg-default-100 has-aria-expanded:bg-default-100 data-[state=selected]:bg-default/60 group-data-[striped=true]/table:odd:bg-default-100 group-data-[striped=true]/table:data-[state=selected]:bg-default/60",
         className
       )}
       {...props}
