@@ -31,7 +31,7 @@ function SelectGroup({
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
-      className={cn("scroll-my-1 p-1", className)}
+      className={cn("scroll-my-1 flex flex-col gap-0.5", className)}
       {...props}
     />
   )
@@ -67,15 +67,17 @@ const selectTriggerVariants = cva(
           "rounded-none border-x-0 border-t-0 border-b-2 border-default-200 bg-transparent hover:border-default-400 data-[state=open]:border-primary focus-visible:border-primary",
       },
       size: {
-        sm: "h-8 min-h-8 rounded-sm px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "h-8 min-h-8 rounded-sm px-2 text-sm [&_svg:not([class*='size-'])]:size-3.5",
         default: "h-10 min-h-10 rounded-md px-3 text-sm",
-        lg: "h-12 min-h-12 rounded-lg px-4 text-base",
+        lg: "h-12 min-h-12 rounded-lg px-3 text-base",
       },
     },
     defaultVariants: {
       variant: "flat",
       size: "default",
     },
+    // HeroUI's underlined trigger uses !px-1 (4px) whatever its size.
+    compoundVariants: [{ variant: "underlined", class: "px-1" }],
   }
 )
 
@@ -131,7 +133,7 @@ function SelectContent({
         <SelectPrimitive.Viewport
           data-position={position}
           className={cn(
-            "data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"
+            "flex flex-col gap-0.5 data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"
           )}
         >
           {children}
@@ -150,7 +152,7 @@ function SelectLabel({
     <SelectPrimitive.Label
       data-slot="select-label"
       className={cn(
-        "px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground",
+        "pl-1 pt-2 pb-1 text-xs font-normal text-muted-foreground",
         className
       )}
       {...props}
