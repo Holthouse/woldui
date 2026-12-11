@@ -16,11 +16,13 @@ export const metadata = { title: 'Marker' };
 	<Usage />
 </Example>
 
-A marker is small, muted text with an optional icon. Links inside it are underlined and brighten on hover.
+A marker is a chip: a small pill on a tonal fill, with an optional icon. Links inside it are underlined and brighten on hover.
 
 ## Variants
 
-`separator` draws a rule on each side of centred text, for date dividers. `border` adds a rule underneath.
+The default is a chip. `tone` sets its colour (`default`, `primary`, `secondary`, `success`, `warning`, `danger`), and `size` sets `sm` or `md`.
+
+`separator` draws a rule on each side of centred text, for date dividers. `border` adds a rule underneath. Both keep plain muted text.
 
 <Example name="marker/variants">
 	<Variants />
@@ -30,7 +32,7 @@ A marker is small, muted text with an optional icon. Links inside it are underli
 
 - `MarkerIcon` is `aria-hidden`, so the text has to carry the meaning on its own.
 - The rules drawn by `separator` and `border` are CSS, not `<hr>` elements, so they aren't announced. Only the text is read.
-- Markers use `muted-foreground`, which passes AA on the page background. Don't place them on a `muted` fill.
+- Chip text uses the `-700` step of its tone, which passes AA on the `-100` fill. Separator and border markers use `muted-foreground`, which passes AA on the page background.
 
 ## API
 
