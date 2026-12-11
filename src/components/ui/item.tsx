@@ -10,7 +10,7 @@ function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-group"
       className={cn(
-        "group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
+        "group/item-group flex w-full flex-col gap-0.5",
         className
       )}
       {...props}
@@ -33,9 +33,9 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  // HeroUI's listbox item: an 8px radius, a default-100 hover tint and 14px text. Focus
+  // HeroUI's listbox item: an 8px radius, a default hover tint and 14px text. Focus
   // takes the global outline, as every other control does.
-  "group/item flex w-full flex-wrap items-center rounded-sm border text-sm transition-colors duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] outline-none [a]:transition-colors [a]:hover:bg-default-100",
+  "group/item flex w-full flex-wrap items-center rounded-sm border text-sm transition-colors duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] outline-none [a]:transition-colors [a]:hover:bg-default",
   {
     variants: {
       variant: {
