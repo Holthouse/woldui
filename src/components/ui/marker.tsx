@@ -43,7 +43,7 @@ const markerVariants = cva(
     },
     compoundVariants: [
       // Chip sizes, on the default variant only.
-      { variant: "default", size: "sm", class: "h-6 px-2.5 text-xs" },
+      { variant: "default", size: "sm", class: "h-6 px-2 text-xs" },
       { variant: "default", size: "md", class: "h-7 px-3 text-sm" },
 
       // Chip tones: 100 is the fill, 700 the text, the same pair Badge and flat Button use.
