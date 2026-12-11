@@ -114,3 +114,20 @@ export const Disabled: Story = {
 		</div>
 	)
 };
+
+export const Rtl: Story = {
+	render: () => (
+		<div dir="rtl" className="flex flex-col items-start gap-4">
+			<ButtonGroup aria-label="Alignment, right to left">
+				<Button variant="bordered">أ</Button>
+				<Button variant="bordered">ب</Button>
+				<Button variant="bordered">ج</Button>
+			</ButtonGroup>
+			<ButtonGroup aria-label="Sizes, right to left">
+				<Button variant="flat" size="sm">one</Button>
+				<ButtonGroupText size="sm">text</ButtonGroupText>
+				<Button variant="flat" size="sm">two</Button>
+			</ButtonGroup>
+		</div>
+	)
+};

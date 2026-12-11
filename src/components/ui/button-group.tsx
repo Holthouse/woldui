@@ -11,6 +11,8 @@ import { Separator } from "@woldui/react/components/ui/separator"
  * left to the child's own radius, and an overlapped border between two bordered children.
  * Here the same happens with selectors on the group, so a child needs no prop from it.
  *
+ * Logical sides (start, end), so the joins also hold under dir="rtl".
+ *
  * Shared radius. The outer corners are each child's own radius, so a group of small
  * buttons keeps small corners at both ends. An earlier version forced `rounded-r-md!` on
  * the last child, which gave a small group a 12px right end and an 8px left end. The
@@ -22,12 +24,12 @@ import { Separator } from "@woldui/react/components/ui/separator"
  */
 
 const buttonGroupVariants = cva(
-  "group/button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+  "group/button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-e-md [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
   {
     variants: {
       orientation: {
         horizontal:
-          "[&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0 [&>*:has(~[data-slot])]:rounded-r-none",
+          "[&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:has(~[data-slot])]:rounded-e-none",
         vertical:
           "flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:has(~[data-slot])]:rounded-b-none",
       },
