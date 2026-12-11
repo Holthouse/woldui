@@ -190,7 +190,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs/relaxed shadow-xl",
+        "grid min-w-32 items-start gap-1.5 rounded-md bg-content1 px-2.5 py-1.5 text-xs shadow-medium",
         className
       )}
     >
@@ -290,7 +290,7 @@ function ChartLegendContent({
   return (
     <div
       className={cn(
-        "flex items-center justify-center gap-4",
+        "flex items-center justify-center gap-4 text-xs text-default-600",
         verticalAlign === "top" ? "pb-3" : "pt-3",
         className
       )}
