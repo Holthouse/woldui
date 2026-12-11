@@ -78,7 +78,7 @@ function ContextMenuContent({
       <ContextMenuPrimitive.Content
         data-slot="context-menu-content"
         className={cn(
-          "z-50 max-h-(--radix-context-menu-content-available-height) min-w-32 origin-(--radix-context-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-content1 p-1 text-foreground shadow-medium duration-[var(--motion-base)] ease-[var(--motion-ease-out)] data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none",
+          "z-50 flex flex-col gap-0.5 max-h-(--radix-context-menu-content-available-height) min-w-32 origin-(--radix-context-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-content1 p-1 text-foreground shadow-medium duration-[var(--motion-base)] ease-[var(--motion-ease-out)] data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none",
           className
         )}
         {...props}
@@ -99,12 +99,12 @@ const contextMenuItemVariants = cva(
     variants: {
       tone: {
         default: "focus:bg-default-100 focus:text-foreground",
-        primary: "focus:bg-primary-50 focus:text-primary-text",
-        secondary: "focus:bg-secondary-50 focus:text-secondary-text",
-        success: "focus:bg-success-50 focus:text-success-text",
-        warning: "focus:bg-warning-50 focus:text-warning-text",
-        // danger-600 rather than danger-text: danger-text is 4.27:1 on the dark popover.
-        danger: "text-danger-600 focus:bg-danger-50 focus:text-danger-600",
+        primary: "focus:bg-primary-100 focus:text-primary-700",
+        secondary: "focus:bg-secondary-100 focus:text-secondary-700",
+        success: "focus:bg-success-100 focus:text-success-700",
+        warning: "focus:bg-warning-100 focus:text-warning-700",
+        // Danger uses the 700 step, as Button's flat variant does: it passes on the -100 fill in both themes.
+        danger: "text-danger-700 focus:bg-danger-100 focus:text-danger-700",
       },
     },
     defaultVariants: {
@@ -171,7 +171,7 @@ function ContextMenuSubContent({
     <ContextMenuPrimitive.SubContent
       data-slot="context-menu-sub-content"
       className={cn(
-        "z-50 min-w-32 origin-(--radix-context-menu-content-transform-origin) overflow-hidden rounded-lg bg-content1 p-1 text-foreground shadow-medium duration-[var(--motion-base)] ease-[var(--motion-ease-out)] data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none",
+        "z-50 flex flex-col gap-0.5 min-w-32 origin-(--radix-context-menu-content-transform-origin) overflow-hidden rounded-lg bg-content1 p-1 text-foreground shadow-medium duration-[var(--motion-base)] ease-[var(--motion-ease-out)] data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none",
         className
       )}
       {...props}
@@ -251,7 +251,7 @@ function ContextMenuLabel({
       data-slot="context-menu-label"
       data-inset={inset}
       className={cn(
-        "px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground data-inset:pl-8",
+        "pl-1 pt-2 pb-1 text-xs font-normal text-muted-foreground data-inset:pl-8",
         className
       )}
       {...props}
