@@ -23,7 +23,7 @@ export const metadata = { title: 'Pagination' };
 	<Usage />
 </Example>
 
-Each link is a [Button](/docs/components/button) rendered onto an `<a>`. `isActive` gives the current page a bordered button; the rest are ghost buttons. On narrow screens Previous and Next shrink to their chevrons. Pass `text` to change their labels.
+Each link is a rounded item. `isActive` marks the current page with a solid tone that slides from one page to the next as the page changes. `variant` picks the shape (`flat`, `light`, `bordered`, `faded`), `tone` picks the colour of the active page (`default`, `primary`, `secondary`, `success`, `warning`, `danger`) and `size` picks the density (`sm`, `md`, `lg`). On narrow screens Previous and Next shrink to their chevrons. Pass `text` to change their labels. Under reduced motion the cursor jumps to the new page without sliding.
 
 ## Accessibility
 
