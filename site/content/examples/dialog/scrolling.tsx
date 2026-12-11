@@ -24,7 +24,7 @@ export default function DialogScrolling() {
 					<DialogDescription>Last updated 1 September 2026.</DialogDescription>
 				</DialogHeader>
 				{/* The body scrolls; the header and footer stay put. Focusable so keys can scroll it. */}
-				<div role="region" aria-label="Terms" tabIndex={0} className="-mx-4 overflow-y-auto px-4">
+				<div role="region" aria-label="Terms" tabIndex={0} className="overflow-y-auto px-6">
 					{sections.map((section) => (
 						<section key={section} className="mb-4">
 							<h3 className="mb-1 font-medium">{section}</h3>

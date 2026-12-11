@@ -12,7 +12,6 @@ export default function CalendarUsage() {
 			selected={date}
 			onSelect={setDate}
 			defaultMonth={new Date(2026, 8, 1)}
-			className="rounded-lg border border-border"
 		/>
 	);
 }

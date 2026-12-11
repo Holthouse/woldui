@@ -28,7 +28,9 @@ export default function AlertDialogUsage() {
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel>Cancel</AlertDialogCancel>
-					<AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+					<AlertDialogAction variant="flat" tone="danger">
+						Delete
+					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>
 		</AlertDialog>

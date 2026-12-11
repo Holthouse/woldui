@@ -1,6 +1,7 @@
 import Usage from '@/content/examples/select/usage';
 import Groups from '@/content/examples/select/groups';
 import Sizes from '@/content/examples/select/sizes';
+import Variants from '@/content/examples/select/variants';
 import States from '@/content/examples/select/states';
 import Controlled from '@/content/examples/select/controlled';
 import Popper from '@/content/examples/select/popper';
@@ -45,7 +46,15 @@ export const metadata = { title: 'Select' };
 
 ## Sizes
 
-`size` on `SelectTrigger` is `default` or `sm`. The trigger is `w-fit` unless you give it a width.
+`size` on `SelectTrigger` is `sm` (32px), `default` (40px, to match Input) or `lg` (48px). The trigger is `w-fit` unless you give it a width.
+
+## Variants
+
+`variant` on `SelectTrigger` takes the same shapes as Input: `flat` (the default, a tinted fill), `faded` (a tinted fill with a border), `bordered` (an outline) and `underlined` (a rule under the value).
+
+<Example name="select/variants">
+	<Variants />
+</Example>
 
 <Example name="select/sizes">
 	<Sizes />

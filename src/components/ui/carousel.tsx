@@ -179,7 +179,8 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 
 function CarouselPrevious({
   className,
-  variant = "outline",
+  variant = "shadow",
+  tone = "default",
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -189,9 +190,10 @@ function CarouselPrevious({
     <Button
       data-slot="carousel-previous"
       variant={variant}
+      tone={tone}
       size={size}
       className={cn(
-        "absolute touch-manipulation rounded-full",
+        "absolute touch-manipulation rounded-full shadow-medium",
         orientation === "horizontal"
           ? "inset-y-0 -left-12 my-auto"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -209,7 +211,8 @@ function CarouselPrevious({
 
 function CarouselNext({
   className,
-  variant = "outline",
+  variant = "shadow",
+  tone = "default",
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -219,9 +222,10 @@ function CarouselNext({
     <Button
       data-slot="carousel-next"
       variant={variant}
+      tone={tone}
       size={size}
       className={cn(
-        "absolute touch-manipulation rounded-full",
+        "absolute touch-manipulation rounded-full shadow-medium",
         orientation === "horizontal"
           ? "inset-y-0 -right-12 my-auto"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

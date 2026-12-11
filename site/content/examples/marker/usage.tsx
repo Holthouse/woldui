@@ -3,15 +3,13 @@ import { Marker, MarkerContent, MarkerIcon } from '@woldui/react/components/ui/m
 
 export default function MarkerUsage() {
 	return (
-		<div className="w-full max-w-sm">
-			<Marker>
-				<MarkerIcon>
-					<Info />
-				</MarkerIcon>
-				<MarkerContent>
-					Maya added you to <a href="#usage">Website redesign</a>.
-				</MarkerContent>
-			</Marker>
-		</div>
+		<Marker tone="primary">
+			<MarkerIcon>
+				<Info />
+			</MarkerIcon>
+			<MarkerContent>
+				Maya added you to <a href="#usage">Website redesign</a>
+			</MarkerContent>
+		</Marker>
 	);
 }
