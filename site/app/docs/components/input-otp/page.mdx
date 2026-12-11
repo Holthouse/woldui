@@ -1,5 +1,7 @@
 import Usage from '@/content/examples/input-otp/usage';
 import Controlled from '@/content/examples/input-otp/controlled';
+import Variants from '@/content/examples/input-otp/variants';
+import Sizes from '@/content/examples/input-otp/sizes';
 
 export const metadata = { title: 'Input OTP' };
 
@@ -18,6 +20,26 @@ export const metadata = { title: 'Input OTP' };
 </Example>
 
 `maxLength` sets how many characters the code has, and each `InputOTPSlot` shows the character at its `index`. `InputOTPGroup` and `InputOTPSeparator` only split the slots visually.
+
+## Variants
+
+`variant` sets the look of each slot: `flat` (the default, a tinted fill), `faded` (a tinted fill with a hairline border), `bordered` (a full border on a plain surface) and `underlined` (a bottom rule only). `tone` colours it, and the active slot takes the tone's stronger colour.
+
+<Example name="input-otp/variants">
+	<Variants />
+</Example>
+
+## Sizes
+
+`size` sets the slot size: `sm` (32px), `md` (40px, the default) and `lg` (48px).
+
+<Example name="input-otp/sizes">
+	<Sizes />
+</Example>
+
+## Invalid
+
+Pass `aria-invalid` to `InputOTP` and every slot takes the error look: a danger tint in `flat`, a danger border in the other variants.
 
 ## Controlled
 
