@@ -1,23 +1,64 @@
 "use client"
 
 import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Accordion as AccordionPrimitive } from "radix-ui"
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
+import { ChevronDownIcon } from "lucide-react"
+
+/*
+ * RETHEMED to the HeroUI v2 visual language. See docs/guidelines.md#theme.
+ *
+ * HeroUI's Accordion has four shapes, set on the root and read by every item:
+ *
+ * - light: bare rows, with a divider between them. The default.
+ * - shadow: the whole group is a raised card; rows divide inside it.
+ * - bordered: the whole group is an outlined card; rows divide inside it.
+ * - splitted: each row is its own raised card, with a gap between them.
+ *
+ * The indicator is a chevron that turns through 180 degrees as the row opens. It is one
+ * icon rotated, not two icons swapped, so the motion is continuous.
+ *
+ * Items read the root's variant through context, because the splitted look is per-item
+ * (each row is a card) while the others are per-group.
+ */
+
+const AccordionVariantContext = React.createContext<
+  NonNullable<VariantProps<typeof accordionVariants>["variant"]>
+>("light")
+
+const accordionVariants = cva(
+  "flex w-full flex-col",
+  {
+    variants: {
+      variant: {
+        light: "px-2",
+        shadow: "rounded-md bg-content1 px-4 shadow-medium",
+        bordered: "rounded-md border-2 border-divider px-4",
+        splitted: "gap-2",
+      },
+    },
+    defaultVariants: {
+      variant: "light",
+    },
+  }
+)
 
 function Accordion({
   className,
+  variant = "light",
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Root>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Root> &
+  VariantProps<typeof accordionVariants>) {
   return (
-    <AccordionPrimitive.Root
-      data-slot="accordion"
-      className={cn(
-        "flex w-full flex-col overflow-hidden rounded-md border",
-        className
-      )}
-      {...props}
-    />
+    <AccordionVariantContext.Provider value={variant ?? "light"}>
+      <AccordionPrimitive.Root
+        data-slot="accordion"
+        data-variant={variant}
+        className={cn(accordionVariants({ variant }), className)}
+        {...props}
+      />
+    </AccordionVariantContext.Provider>
   )
 }
 
@@ -25,10 +66,17 @@ function AccordionItem({
   className,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+  const variant = React.useContext(AccordionVariantContext)
+
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("not-last:border-b data-open:bg-muted/50", className)}
+      className={cn(
+        variant === "splitted"
+          ? "rounded-md bg-content1 px-4 shadow-medium"
+          : "border-divider not-last:border-b",
+        className
+      )}
       {...props}
     />
   )
@@ -44,14 +92,19 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 border border-transparent p-2 select-none text-left text-xs/relaxed font-medium transition-all outline-none hover:underline disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger relative flex flex-1 items-center justify-between gap-3 py-4 text-left text-base font-normal text-foreground outline-none select-none",
+          "transition-opacity duration-[var(--motion-fast)] focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+          "disabled:pointer-events-none disabled:opacity-50",
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDownIcon data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-        <ChevronUpIcon data-slot="accordion-trigger-icon" className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+        <ChevronDownIcon
+          data-slot="accordion-trigger-icon"
+          aria-hidden="true"
+          className="pointer-events-none size-4 shrink-0 text-default-400 transition-transform duration-[var(--motion-base)] ease-[var(--motion-ease-out)] group-aria-expanded/accordion-trigger:rotate-180 motion-reduce:transition-none"
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
@@ -65,12 +118,12 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden px-2 text-xs/relaxed data-open:animate-accordion-down data-closed:animate-accordion-up"
+      className="overflow-hidden text-sm text-foreground data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >
       <div
         className={cn(
-          "h-(--radix-accordion-content-height) pt-0 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "h-(--radix-accordion-content-height) pt-0 pb-4 [&_a]:text-primary-text [&_a]:underline [&_a]:underline-offset-4 [&_p:not(:last-child)]:mb-4",
           className
         )}
       >
