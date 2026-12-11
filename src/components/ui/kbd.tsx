@@ -3,9 +3,9 @@ import { cn } from "cn"
 /*
  * RETHEMED to the HeroUI v2 visual language. See docs/guidelines.md#theme.
  *
- * HeroUI's key cap is a small, shadowed default-100 chip with 14px text and an 8px
- * radius. The height is HeroUI's 24px, which is 14px text on a 20px line plus the
- * py-0.5 padding. The text is default-600 on default-100, not muted-foreground, which
+ * HeroUI's key cap is a small, shadowed default-100 chip with 14px text, an 8px radius
+ * and 2px between keys. It has no fixed height: 14px text on its 20px line plus py-0.5
+ * padding is what makes it 24px. The text is default-600 on default-100, not muted-foreground, which
  * keeps it above AA on the tint.
  *
  * Inside a tooltip the key cap inverts, so it reads on the tooltip's dark surface. That
@@ -16,7 +16,7 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "pointer-events-none inline-flex h-6 w-fit min-w-6 items-center justify-center gap-1 rounded-sm bg-default-100 px-1.5 py-0.5 font-sans text-sm font-normal text-default-600 shadow-small select-none in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 [&_svg:not([class*='size-'])]:size-3.5",
+        "pointer-events-none inline-flex w-fit items-center justify-center gap-0.5 rounded-sm bg-default-100 px-1.5 py-0.5 font-sans text-sm font-normal text-default-600 shadow-small select-none in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}
