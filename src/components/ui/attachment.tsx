@@ -8,7 +8,8 @@ import { Button } from "@woldui/react/components/ui/button"
 /*
  * RETHEMED to a HeroUI Card-like tile. See docs/guidelines.md#theme.
  *
- * The tile is a Card: a content1 surface on a small layered shadow, in the large radius.
+ * The tile is a Card: a content1 surface on the medium layered shadow that Card defaults to
+ * in HeroUI v2.4.26 (card.ts: shadow "md"), in the large radius.
  * An idle attachment is a dashed drop target, not yet a file, so it drops the shadow for a
  * tonal border. An error takes the danger tone in its 50/200 steps, and its text uses the
  * -text token so it passes AA. Interactive tiles lift on hover and press as Button does.
@@ -17,7 +18,7 @@ import { Button } from "@woldui/react/components/ui/button"
  */
 const attachmentVariants = cva(
   [
-    "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-lg border-2 border-transparent bg-content1 text-foreground shadow-small",
+    "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-lg border-2 border-transparent bg-content1 text-foreground shadow-medium",
     "transition-[background-color,border-color,box-shadow,transform] duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] motion-reduce:transition-none",
     "focus-within:ring-2 focus-within:ring-ring/30",
     "has-[>a,>button]:hover:bg-default-100 has-[>a,>button]:active:scale-[var(--motion-press-scale)]",
