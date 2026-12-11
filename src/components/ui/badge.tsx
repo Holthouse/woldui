@@ -87,7 +87,7 @@ const badgeVariants = cva(
       { variant: "solid", tone: "secondary", class: "bg-secondary text-secondary-foreground" },
       { variant: "solid", tone: "success", class: "bg-success text-success-foreground" },
       { variant: "solid", tone: "warning", class: "bg-warning text-warning-foreground" },
-      { variant: "solid", tone: "danger", class: "bg-danger-600 text-background" },
+      { variant: "solid", tone: "danger", class: "bg-danger-solid text-danger-foreground" },
 
       // --- shadow --------------------------------------------------------------
       { variant: "shadow", tone: "default", class: "bg-default text-default-foreground shadow-lg shadow-default/50" },
@@ -95,7 +95,7 @@ const badgeVariants = cva(
       { variant: "shadow", tone: "secondary", class: "bg-secondary text-secondary-foreground shadow-lg shadow-secondary/40" },
       { variant: "shadow", tone: "success", class: "bg-success text-success-foreground shadow-lg shadow-success/40" },
       { variant: "shadow", tone: "warning", class: "bg-warning text-warning-foreground shadow-lg shadow-warning/40" },
-      { variant: "shadow", tone: "danger", class: "bg-danger-600 text-background shadow-lg shadow-danger/40" },
+      { variant: "shadow", tone: "danger", class: "bg-danger-solid text-danger-foreground shadow-lg shadow-danger/40" },
 
       // --- bordered ------------------------------------------------------------
       { variant: "bordered", tone: "default", class: "border-default text-foreground" },
