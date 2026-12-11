@@ -1,4 +1,5 @@
 import Usage from '@/content/examples/pagination/usage';
+import Variants from '@/content/examples/pagination/variants';
 
 export const metadata = { title: 'Pagination' };
 
@@ -24,6 +25,14 @@ export const metadata = { title: 'Pagination' };
 </Example>
 
 Each link is a rounded item. `isActive` marks the current page with a solid tone that slides from one page to the next as the page changes. `variant` picks the shape (`flat`, `light`, `bordered`, `faded`), `tone` picks the colour of the active page (`default`, `primary`, `secondary`, `success`, `warning`, `danger`) and `size` picks the density (`sm`, `md`, `lg`). On narrow screens Previous and Next shrink to their chevrons. Pass `text` to change their labels. Under reduced motion the cursor jumps to the new page without sliding.
+
+## Variants and tones
+
+`variant`, `tone` and `size` go on each `PaginationLink`. The active page is a solid fill in the tone, and slides between pages.
+
+<Example name="pagination/variants">
+	<Variants />
+</Example>
 
 ## Accessibility
 

@@ -4,6 +4,8 @@ import Status from '@/content/examples/badge/status';
 import Counts from '@/content/examples/badge/counts';
 import AsLink from '@/content/examples/badge/as-link';
 import Removable from '@/content/examples/badge/removable';
+import Looks from '@/content/examples/badge/looks';
+import Sizes from '@/content/examples/badge/sizes';
 
 export const metadata = { title: 'Badge' };
 
@@ -22,6 +24,22 @@ export const metadata = { title: 'Badge' };
 
 <Example name="badge/usage">
 	<Usage />
+</Example>
+
+## Looks and tones
+
+HeroUI's Chip grid: `variant` sets the look (`solid`, `flat`, `bordered`, `faded`, `shadow`, `light`, `dot`) and `tone` the colour. Solid danger uses `bg-danger-solid`, so its white text passes AA.
+
+<Example name="badge/looks">
+	<Looks />
+</Example>
+
+## Sizes and radius
+
+`size` is `sm` (the default), `md` or `lg`. `radius` runs from `none` to `full`, the default.
+
+<Example name="badge/sizes">
+	<Sizes />
 </Example>
 
 ## Variants
