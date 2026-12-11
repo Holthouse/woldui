@@ -1,5 +1,6 @@
 import Usage from '@/content/examples/native-select/usage';
 import SizesAndStates from '@/content/examples/native-select/sizes-and-states';
+import Variants from '@/content/examples/native-select/variants';
 
 export const metadata = { title: 'Native Select' };
 
@@ -20,7 +21,11 @@ Reach for it over [Select](/docs/components/select/) when you need the platform 
 
 ## Sizes and states
 
-`size` is `default` or `sm`. `disabled` and `aria-invalid` work as they do on any native select.
+`size` is `sm`, `default` (to match Input) or `lg`. `variant` takes the same shapes as Input: `flat` (the default), `faded`, `bordered` and `underlined`. `disabled` and `aria-invalid` work as they do on any native select.
+
+<Example name="native-select/variants">
+	<Variants />
+</Example>
 
 <Example name="native-select/sizes-and-states">
 	<SizesAndStates />
