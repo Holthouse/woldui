@@ -127,7 +127,8 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
     <ComboboxPrimitive.List
       data-slot="combobox-list"
       className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain data-empty:p-0",
+        // HeroUI's listbox stacks its rows with a gap-0.5.
+        "no-scrollbar flex max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 flex-col gap-0.5 overflow-y-auto overscroll-contain data-empty:p-0",
         className
       )}
       {...props}
@@ -157,7 +158,7 @@ function ComboboxItem({
           <span className="pointer-events-none absolute right-2 flex items-center justify-center" />
         }
       >
-        <CheckIcon className="pointer-events-none" />
+        <CheckIcon className="pointer-events-none text-primary-text" />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
   )
@@ -167,7 +168,7 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
     <ComboboxPrimitive.Group
       data-slot="combobox-group"
-      className={cn(className)}
+      className={cn("flex flex-col gap-0.5", className)}
       {...props}
     />
   )
@@ -180,7 +181,10 @@ function ComboboxLabel({
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
-      className={cn("px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground", className)}
+      className={cn(
+        "pl-1 pt-2 pb-1 text-xs font-normal text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -196,8 +200,9 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
+      // HeroUI's listbox empty content: a 40px top-aligned row, 8px in from the edge.
       className={cn(
-        "hidden w-full justify-center py-2 text-center text-sm text-muted-foreground group-data-empty/combobox-content:flex",
+        "hidden h-10 w-full px-2 py-1.5 text-start text-sm text-muted-foreground group-data-empty/combobox-content:block",
         className
       )}
       {...props}
