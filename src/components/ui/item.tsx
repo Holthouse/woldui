@@ -8,7 +8,6 @@ import { Separator } from "@woldui/react/components/ui/separator"
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      role="list"
       data-slot="item-group"
       className={cn(
         "group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
@@ -34,18 +33,20 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-md border text-xs/relaxed transition-colors duration-[250ms] ease-[cubic-bezier(0.36,0.66,0.4,1)] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted",
+  // HeroUI's listbox item: an 8px radius, a default-100 hover tint and 14px text. Focus
+  // takes the global outline, as every other control does.
+  "group/item flex w-full flex-wrap items-center rounded-sm border text-sm transition-colors duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] outline-none [a]:transition-colors [a]:hover:bg-default-100",
   {
     variants: {
       variant: {
         default: "border-transparent",
-        outline: "border-border",
-        muted: "border-transparent bg-muted/50",
+        outline: "border-default-200",
+        muted: "border-transparent bg-default-100",
       },
       size: {
-        default: "gap-2.5 px-3 py-2.5",
-        sm: "gap-2.5 px-3 py-2.5",
-        xs: "gap-2.5 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0",
+        default: "gap-2.5 px-2 py-1.5",
+        sm: "gap-2 px-2 py-1",
+        xs: "gap-2 px-1.5 py-1 in-data-[slot=dropdown-menu-content]:p-0",
       },
     },
     defaultVariants: {
@@ -125,7 +126,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-title"
       className={cn(
-        "line-clamp-1 flex w-fit items-center gap-2 text-xs/relaxed leading-snug font-medium underline-offset-4",
+        "line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-normal underline-offset-4",
         className
       )}
       {...props}
@@ -138,7 +139,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-left text-xs/relaxed font-normal text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "line-clamp-2 text-left text-xs font-normal text-default-600 [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary-text",
         className
       )}
       {...props}
