@@ -1,5 +1,8 @@
 import Usage from '@/content/examples/progress/usage';
 import Controlled from '@/content/examples/progress/controlled';
+import Sizes from '@/content/examples/progress/sizes';
+import Tones from '@/content/examples/progress/tones';
+import Indeterminate from '@/content/examples/progress/indeterminate';
 
 export const metadata = { title: 'Progress' };
 
@@ -20,6 +23,22 @@ export const metadata = { title: 'Progress' };
 	<Usage />
 </Example>
 
+## Sizes
+
+`size` sets the thickness: `sm`, `md` (the default) and `lg`.
+
+<Example name="progress/sizes">
+	<Sizes />
+</Example>
+
+## Tones
+
+`tone` sets the fill colour. The track is always the same neutral tint.
+
+<Example name="progress/tones">
+	<Tones />
+</Example>
+
 ## Changing value
 
 Update `value` and the bar eases to the new width.
@@ -28,11 +47,19 @@ Update `value` and the bar eases to the new width.
 	<Controlled />
 </Example>
 
+## Indeterminate
+
+Leave `value` out, or pass `null`, for a task with no measurable progress. The bar then pulses across the full track. It does not slide, as HeroUI's does, because this library does not add keyframes of its own. Pair it with text, or a [Spinner](/docs/components/spinner) for a small one.
+
+<Example name="progress/indeterminate">
+	<Indeterminate />
+</Example>
+
 ## Accessibility
 
-- It renders `role="progressbar"` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` set from `value` and `max`.
+- It renders `role="progressbar"` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` set from `value` and `max`. Indeterminate bars leave `aria-valuenow` out.
 - Give every bar a name with `aria-label` or `aria-labelledby`, so it is clear what is progressing.
-- Leave `value` out (or pass `null`) for an indeterminate task. The bar stays empty, so pair it with text or a [Spinner](/docs/components/spinner).
+- Under reduced motion the fill jumps to its new width, and the indeterminate bar holds still.
 
 ## API
 
