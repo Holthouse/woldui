@@ -10,8 +10,20 @@ import { Progress as ProgressPrimitive } from "radix-ui"
  *
  * HeroUI's track is a tinted pill (`default-300` at half opacity) with a fill in the tone
  * colour, at three thicknesses: sm 4px, md 12px, lg 20px. The fill is the tone's solid
- * step, not its text step, because it is a graphic and not text. The default tone is the
- * neutral `default-400`, which HeroUI uses for a bar that is not yet coloured.
+ * step, not its text step, because it is a graphic and not text.
+ *
+ * WCAG 1.4.11 asks 3:1 for a graphic that conveys meaning, measured against what it sits
+ * on, which here is the track itself (`default-300` at 50% over the page). Measured on the
+ * track, with the step each tone uses:
+ *
+ *   light: default-500 4.00:1, success-700 4.56:1, warning-700 4.31:1,
+ *          secondary-500 5.93:1, primary-500 3.86:1, danger-500 3.43:1
+ *   dark:  default-500 5.65:1, success-700 10.32:1, warning-700 10.89:1,
+ *          primary-500 3.11:1, secondary-500 3.05:1, danger-500 3.49:1
+ *
+ * The first light attempt used HeroUI's warning-500 (1.69:1 on the track); warning-600
+ * (2.61:1) was not enough either, so warning-700 is the step. The same class serves both
+ * modes, since the scales invert in dark.
  *
  * The fill eases to its new width over `--motion-slow`. Under reduced motion it jumps.
  *
@@ -41,11 +53,11 @@ const progressVariants = cva(
 const indicatorVariants = cva("", {
   variants: {
     tone: {
-      default: "bg-default-400",
+      default: "bg-default-500",
       primary: "bg-primary",
       secondary: "bg-secondary",
-      success: "bg-success",
-      warning: "bg-warning",
+      success: "bg-success-700",
+      warning: "bg-warning-700",
       danger: "bg-danger",
     },
   },
