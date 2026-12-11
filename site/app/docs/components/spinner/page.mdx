@@ -1,4 +1,7 @@
 import Usage from '@/content/examples/spinner/usage';
+import Variants from '@/content/examples/spinner/variants';
+import Sizes from '@/content/examples/spinner/sizes';
+import Tones from '@/content/examples/spinner/tones';
 import InButton from '@/content/examples/spinner/in-button';
 
 export const metadata = { title: 'Spinner' };
@@ -16,7 +19,31 @@ export const metadata = { title: 'Spinner' };
 	<Usage />
 </Example>
 
-It is a Lucide icon, so it takes the text colour. Size it with a `size-*` class.
+It is an SVG drawn in `currentColor`, after HeroUI's spinner: two quarter-rings on one circle, a solid one and a dotted one, turning on different curves.
+
+## Variants
+
+`variant="simple"` is a single ring over a faint track; `dots` is three pulsing dots.
+
+<Example name="spinner/variants">
+	<Variants />
+</Example>
+
+## Sizes
+
+HeroUI's `sm` (20px), `md` (32px) and `lg` (40px). Without a `size` it is 16px, which fits a button or a line of text.
+
+<Example name="spinner/sizes">
+	<Sizes />
+</Example>
+
+## Tones
+
+The default tone, `current`, takes the surrounding text colour. The others use each tone's text step, which stays visible against the page.
+
+<Example name="spinner/tones">
+	<Tones />
+</Example>
 
 ## In a button
 
@@ -30,7 +57,7 @@ Inside a busy button the spinner is decorative: the button's label and `aria-bus
 
 - On its own it has `role="status"` and the name "Loading". Pass a more specific `aria-label`, such as "Loading comments", when you can.
 - Where nearby text already says it is loading, add `aria-hidden` so it is not announced twice.
-- It spins with `animate-spin`. Add `motion-reduce:animate-none` if your app stops all continuous motion under reduced motion.
+- Under reduced motion it stops turning and holds still; `role="status"` and its name still say that something is loading.
 
 ## API
 
