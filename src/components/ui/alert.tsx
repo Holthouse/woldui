@@ -78,7 +78,7 @@ const alertIconVariants = cva(
         secondary: "bg-secondary text-secondary-foreground",
         success: "bg-success text-success-foreground",
         warning: "bg-warning text-warning-foreground",
-        danger: "bg-danger text-danger-foreground",
+        danger: "bg-danger-solid text-danger-foreground",
       },
     },
     defaultVariants: {
@@ -111,7 +111,7 @@ function AlertIcon({
           "group-data-[tone=secondary]/alert:bg-secondary group-data-[tone=secondary]/alert:text-secondary-foreground",
           "group-data-[tone=success]/alert:bg-success group-data-[tone=success]/alert:text-success-foreground",
           "group-data-[tone=warning]/alert:bg-warning group-data-[tone=warning]/alert:text-warning-foreground",
-          "group-data-[tone=danger]/alert:bg-danger group-data-[tone=danger]/alert:text-danger-foreground",
+          "group-data-[tone=danger]/alert:bg-danger-solid group-data-[tone=danger]/alert:text-danger-foreground",
         ],
         className
       )}

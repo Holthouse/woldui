@@ -86,6 +86,11 @@ measures 4.14:1 on white, under the 4.5:1 AA needs for normal text; its 600 step
 6.06:1. So the theme carries separate `--danger-text`, `--warning-text` and so on, and
 anything rendering a tone **as text** uses those.
 
+The reverse holds too: white text on a danger fill is the same 4.14:1. A solid danger
+surface that carries text (a button, an alert, the active page) uses `bg-danger-solid`,
+which is 6.06:1 in both modes. A danger fill with no text on it, such as a slider range,
+keeps the vivid `bg-danger`.
+
 **Known gap:** `muted-foreground` on `muted` measures 4.13:1, below AA for normal-size
 text. On `background` it measures 4.60:1 and passes. Avoid muted-on-muted text until the
 token is darkened.
