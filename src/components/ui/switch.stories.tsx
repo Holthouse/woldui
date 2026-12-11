@@ -111,3 +111,17 @@ export const DisabledStates: Story = {
     </div>
   ),
 }
+
+export const Rtl: Story = {
+  name: "Right to left",
+  render: () => (
+    <div dir="rtl" className="flex flex-col gap-3">
+      {(["sm", "default", "lg"] as const).map((size) => (
+        <div key={size} className="flex items-center gap-3">
+          <Switch size={size} aria-label={`${size}, off, rtl`} />
+          <Switch size={size} defaultChecked aria-label={`${size}, on, rtl`} />
+        </div>
+      ))}
+    </div>
+  ),
+}

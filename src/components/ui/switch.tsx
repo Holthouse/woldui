@@ -21,8 +21,10 @@ import { Switch as SwitchPrimitive } from "radix-ui"
  *   3:1 for the state boundary. The ring is a box-shadow, so it does not move the thumb.
  * - The thumb is primary-foreground (white in both modes). HeroUI's thumb is white in
  *   every mode, and `background` is black in dark mode, so it cannot stand in for it.
- * - Pressing widens the thumb, as HeroUI does. The slide keeps the thumb's right
- *   edge fixed, so the translate changes with the width.
+ * - The thumb moves by a logical margin (`ms-*`), as HeroUI does, not a translate, so
+ *   it slides toward the end of the track in both directions under `dir="rtl"`.
+ * - Pressing widens the thumb, as HeroUI does. The margin changes with the width, so
+ *   the thumb's far edge stays fixed.
  * - The spring curve is inline, not a token, because the theme has no spring easing
  *   yet. See docs/guidelines.md#motion.
  */
@@ -65,17 +67,16 @@ const thumbVariants = cva(
   [
     "pointer-events-none block rounded-full bg-primary-foreground shadow-small ring-0",
     // A spring rather than a linear slide: the thumb settles instead of stopping dead.
-    "transition-[transform,width] duration-[var(--motion-base)] ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+    "transition-[margin,width] duration-[var(--motion-base)] ease-[cubic-bezier(0.34,1.56,0.64,1)]",
     "motion-reduce:transition-none",
-    "data-[state=unchecked]:translate-x-0",
   ],
   {
     variants: {
       size: {
-        sm: "size-4 group-data-[state=checked]/switch:translate-x-4 group-active/switch:w-5 group-data-[state=checked]/switch:group-active/switch:translate-x-3",
+        sm: "size-4 group-data-[state=checked]/switch:ms-4 group-active/switch:w-5 group-data-[state=checked]/switch:group-active/switch:ms-3",
         default:
-          "size-5 group-data-[state=checked]/switch:translate-x-5 group-active/switch:w-6 group-data-[state=checked]/switch:group-active/switch:translate-x-4",
-        lg: "size-6 group-data-[state=checked]/switch:translate-x-6 group-active/switch:w-7 group-data-[state=checked]/switch:group-active/switch:translate-x-5",
+          "size-5 group-data-[state=checked]/switch:ms-5 group-active/switch:w-6 group-data-[state=checked]/switch:group-active/switch:ms-4",
+        lg: "size-6 group-data-[state=checked]/switch:ms-6 group-active/switch:w-7 group-data-[state=checked]/switch:group-active/switch:ms-5",
       },
     },
     defaultVariants: {
