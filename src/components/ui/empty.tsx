@@ -30,25 +30,50 @@ const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
+        icon: "flex size-12 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='size-'])]:size-6",
+      },
+      tone: {
+        default: "",
+        primary: "",
+        secondary: "",
+        success: "",
+        warning: "",
+        danger: "",
       },
     },
+    compoundVariants: [
+      { variant: "icon", tone: "default", class: "bg-default-100 text-default-700" },
+      { variant: "icon", tone: "primary", class: "bg-primary-100 text-primary-700" },
+      { variant: "icon", tone: "secondary", class: "bg-secondary-100 text-secondary-700" },
+      { variant: "icon", tone: "success", class: "bg-success-100 text-success-700" },
+      { variant: "icon", tone: "warning", class: "bg-warning-100 text-warning-700" },
+      { variant: "icon", tone: "danger", class: "bg-danger-100 text-danger-700" },
+    ],
     defaultVariants: {
       variant: "default",
+      tone: "default",
     },
   }
 )
 
+/*
+ * `icon` is HeroUI's tonal tile: a 48px square on a 14px radius, a 100 surface and a 700
+ * glyph, the same pairing Avatar's fallback and Button's flat use. `tone` picks the
+ * colour and only applies to that variant.
+ */
 function EmptyMedia({
   className,
   variant = "default",
+  tone = "default",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof emptyMediaVariants>) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof emptyMediaVariants>) {
   return (
     <div
       data-slot="empty-icon"
       data-variant={variant}
-      className={cn(emptyMediaVariants({ variant, className }))}
+      data-tone={tone}
+      className={cn(emptyMediaVariants({ variant, tone, className }))}
       {...props}
     />
   )
