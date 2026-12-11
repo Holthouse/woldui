@@ -1,5 +1,6 @@
 import Usage from '@/content/examples/table/usage';
 import Selectable from '@/content/examples/table/selectable';
+import Striped from '@/content/examples/table/striped';
 
 export const metadata = { title: 'Table' };
 
@@ -27,6 +28,14 @@ export const metadata = { title: 'Table' };
 
 Each part is the matching native element (`<table>`, `<thead>`, `<th>` and so on), lightly styled. `Table` wraps the `<table>` in a container that scrolls sideways when the columns don't fit. Right-align numeric columns and set them `tabular-nums` so the digits line up.
 
+## Striped
+
+`isStriped` on `Table` tints every other body row, so a long table reads across. Headers and the hover tint are unchanged.
+
+<Example name="table/striped" align="start">
+	<Striped />
+</Example>
+
 ## Selectable rows
 
 A row with `data-state="selected"` is highlighted. The selection itself is yours to hold in state; here a checkbox per row and an indeterminate one in the header drive it. Cells can hold any component, such as an avatar or a badge.
@@ -45,7 +54,7 @@ A row with `data-state="selected"` is highlighted. The selection itself is yours
 
 ## API
 
-The table parts add no props of their own. Each accepts every prop of the native element it renders.
+`Table` adds `isStriped`. Each part accepts every prop of the native element it renders.
 
 <PropsTable of="components/ui/table#Table" inherits={{ name: 'the native <table>' }} />
 <PropsTable of="components/ui/table#TableRow" inherits={{ name: 'the native <tr>' }} />
