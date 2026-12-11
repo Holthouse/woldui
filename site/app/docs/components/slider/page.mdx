@@ -1,5 +1,7 @@
 import Usage from '@/content/examples/slider/usage';
 import Range from '@/content/examples/slider/range';
+import Sizes from '@/content/examples/slider/sizes';
+import Tones from '@/content/examples/slider/tones';
 
 export const metadata = { title: 'Slider' };
 
@@ -22,6 +24,22 @@ export const metadata = { title: 'Slider' };
 
 The value is always an array, one number per thumb. `min` and `max` default to 0 and 100.
 
+## Sizes
+
+`size` sets the thickness of the track and the thumb: `sm`, `md` (the default) and `lg`.
+
+<Example name="slider/sizes">
+	<Sizes />
+</Example>
+
+## Tones
+
+`tone` sets the fill and the thumb's ring. The tones match [Progress](/docs/components/progress), so the two read as one system.
+
+<Example name="slider/tones">
+	<Tones />
+</Example>
+
 ## Range
 
 Two values make two thumbs. `minStepsBetweenThumbs` keeps them apart. Show the current value in text next to the slider, since the thumbs carry no label of their own.
@@ -34,13 +52,14 @@ Two values make two thumbs. `minStepsBetweenThumbs` keeps them apart. Show the c
 
 - Each thumb is a focusable `role="slider"` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`.
 - The arrow keys move a thumb by one `step`, Page Up and Page Down by ten steps, and Home and End to the ends.
-- With two thumbs, Radix names them "Minimum" and "Maximum".
+- With two thumbs, each name ends in "minimum" or "maximum".
 - For values that need units ("9:00", "40%"), pass `getAriaValueText` or show the value in visible text.
 
-<Callout tone="warning">
-	A single-thumb slider's thumb has no accessible name. `aria-label` and `aria-labelledby` land on
-	the root, not on the thumb, and `Slider` does not expose the thumb. Until it does, keep a visible
-	label and value next to the slider.
+<Callout>
+	`aria-label` and `aria-labelledby` are passed to each thumb, since the thumb is the element a
+	screen reader reaches. A range's two thumbs get "minimum" and "maximum" after your label. Still
+	keep a visible label and value beside the slider, so people who can see it are not relying on the
+	name alone.
 </Callout>
 
 ## API
