@@ -17,7 +17,11 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+        // Focusable, so a keyboard user can scroll a region whose content has no
+        // focusable children (axe: scrollable-region-focusable). Its focus ring is
+        // already styled below.
+        tabIndex={0}
+        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -45,7 +49,7 @@ function ScrollBar({
     >
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-full bg-border"
+        className="relative flex-1 rounded-full bg-default-400 transition-colors duration-[var(--motion-fast)] hover:bg-default-500 motion-reduce:transition-none"
       />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   )
