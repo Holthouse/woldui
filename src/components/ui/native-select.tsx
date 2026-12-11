@@ -29,14 +29,17 @@ const nativeSelectVariants = cva(
         bordered:
           "border-default-200 bg-transparent hover:border-default-400 focus-visible:border-foreground",
         underlined:
-          "rounded-none border-x-0 border-t-0 border-b-2 border-default-200 bg-transparent px-0 hover:border-default-400 focus-visible:border-primary",
+          "rounded-none border-x-0 border-t-0 border-b-2 border-default-200 bg-transparent hover:border-default-400 focus-visible:border-primary",
       },
       size: {
-        sm: "h-8 rounded-sm py-1 pr-8 pl-2 text-xs",
+        sm: "h-8 rounded-sm py-1 pr-8 pl-2 text-sm",
         default: "h-10 rounded-md",
-        lg: "h-12 rounded-lg px-4 text-base",
+        lg: "h-12 rounded-lg px-3 text-base",
       },
     },
+    // HeroUI's underlined trigger uses px-1 (4px). The right side keeps room for the
+    // chevron, which sits over the field rather than in a flex row.
+    compoundVariants: [{ variant: "underlined", class: "pl-1 pr-8" }],
     defaultVariants: {
       variant: "flat",
       size: "default",
@@ -71,7 +74,7 @@ function NativeSelect({
         {...props}
       />
       <ChevronDownIcon
-        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-default-600 select-none group-data-[size=sm]/native-select:right-2 group-data-[size=sm]/native-select:size-3.5 group-has-[select[data-variant=underlined]]/native-select:right-0"
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-default-600 select-none group-data-[size=sm]/native-select:right-2 group-data-[size=sm]/native-select:size-3.5 group-has-[select[data-variant=underlined]]/native-select:right-1"
         aria-hidden="true"
         data-slot="native-select-icon"
       />
