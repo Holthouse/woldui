@@ -95,7 +95,9 @@ there's no barrel, and how stories double as tests.
 
 ## Development
 
-Node 26 and pnpm 10 (`.nvmrc`, `packageManager`).
+Node 26 and pnpm 10 (`.nvmrc`, `packageManager`). See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, adding a component, and what a pull
+request needs.
 
 | Command              | Does                                                        |
 | -------------------- | ----------------------------------------------------------- |
