@@ -81,28 +81,39 @@ function MessageScrollerItem({
   )
 }
 
+/*
+ * RETHEMED to HeroUI's floating-button look. The button is a Button, so its colours,
+ * radius and press come from Button; this only adds elevation, because a jump-to-end
+ * control floats over the conversation and has to read as lifted off it.
+ *
+ * The enter and exit motion uses the --motion-* tokens, not hand-tuned curves. Exit is
+ * an ease-in-out, so it leaves gently; enter is the ease-out the rest of the library uses.
+ * Under reduced motion it snaps to its end state.
+ */
 function MessageScrollerButton({
   direction = "end",
   className,
   children,
   render,
-  variant = "secondary",
+  variant = "flat",
+  tone = "default",
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "variant" | "tone" | "size">) {
   return (
     <MessageScrollerPrimitive.Button
       data-slot="message-scroller-button"
       data-direction={direction}
       data-variant={variant}
+      data-tone={tone}
       data-size={size}
       direction={direction}
       className={cn(
-        "absolute inset-s-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-[translate,scale,opacity] duration-[250ms] ease-[cubic-bezier(0.36,0.66,0.4,1)] hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        "absolute inset-s-1/2 -translate-x-1/2 shadow-medium transition-[translate,scale,opacity] duration-[var(--motion-base)] ease-[var(--motion-ease-out)] motion-reduce:transition-none data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-[var(--motion-slow)] data-[active=false]:ease-[var(--motion-ease-in-out)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
         className
       )}
-      render={render ?? <Button variant={variant} size={size} />}
+      render={render ?? <Button variant={variant} tone={tone} size={size} />}
       {...props}
     >
       {children ?? (
