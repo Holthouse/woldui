@@ -33,7 +33,13 @@ export const metadata = { title: 'Dialog' };
 	<Usage />
 </Example>
 
-The content scales up from 90% as it fades in, over a blurred backdrop, and grows slightly as it fades out on close. `DialogClose` wraps any button that should dismiss it.
+The content scales up from 90% as it fades in, over a dimmed backdrop, and grows slightly as it fades out on close. `DialogClose` wraps any button that should dismiss it.
+
+## Size and backdrop
+
+`size` sets the maximum width, from `xs` to `5xl`, or `full` to fill the screen. The default is `md`. `backdrop` chooses the scrim behind it: `opaque` is a plain dimmed layer (the default), `blur` also blurs what is behind, and `transparent` shows the page as it is.
+
+Give the body of the dialog its own horizontal padding (`px-6`). The header and footer already carry it.
 
 ## With a form
 
