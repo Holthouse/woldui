@@ -70,9 +70,10 @@ const solidFill: Record<BubbleTone, string> = {
   secondary: "bg-secondary text-secondary-foreground",
   success: "bg-success text-success-foreground",
   warning: "bg-warning text-warning-foreground",
-  // White on danger (#f31260) is 4.14:1, under AA. The 600 step is 6.06:1, so a solid
-  // danger bubble takes that step in light mode.
-  danger: "bg-danger-600 text-danger-foreground",
+  // White on danger is 4.14:1, under AA, so a solid danger bubble takes
+  // --danger-solid (6.06:1), as every solid danger surface with text does. The
+  // fixed 600 step it used before was #f871a0 in dark mode, at 2.4:1.
+  danger: "bg-danger-solid text-danger-foreground",
 }
 
 const flatFill: Record<BubbleTone, string> = {
