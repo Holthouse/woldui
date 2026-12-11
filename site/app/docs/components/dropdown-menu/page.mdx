@@ -1,5 +1,6 @@
 import Usage from '@/content/examples/dropdown-menu/usage';
 import CheckboxRadio from '@/content/examples/dropdown-menu/checkbox-radio';
+import Tones from '@/content/examples/dropdown-menu/tones';
 
 export const metadata = { title: 'Dropdown Menu' };
 
@@ -36,6 +37,14 @@ export const metadata = { title: 'Dropdown Menu' };
 </Example>
 
 The menu is as wide as its trigger by default; set a width with `className` when the items need more room. `variant="destructive"` colours an item red. `DropdownMenuShortcut` only displays a shortcut: it does not bind the key.
+
+## Tones
+
+A row takes a `tone` the way a Button does: its hover and focus fill is tinted to match. `variant="destructive"` is shorthand for `tone="danger"`, and it is the one to use for Delete.
+
+<Example name="dropdown-menu/tones">
+	<Tones />
+</Example>
 
 ## Checkbox and radio items
 
