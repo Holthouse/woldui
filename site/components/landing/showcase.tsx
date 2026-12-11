@@ -7,6 +7,7 @@ import { Field } from '@woldui/react/components/atoms/field';
 import { Avatar, AvatarFallback, AvatarGroup } from '@woldui/react/components/ui/avatar';
 import { Badge } from '@woldui/react/components/ui/badge';
 import { Button } from '@woldui/react/components/ui/button';
+import { Calendar } from '@woldui/react/components/ui/calendar';
 import {
 	Card,
 	CardContent,
@@ -33,6 +34,9 @@ import { Switch } from '@woldui/react/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@woldui/react/components/ui/tabs';
 import { cn } from '@woldui/react/lib/utils';
 
+// A local type: react-day-picker is the library's dependency, not the site's.
+type DateRange = { from: Date | undefined; to?: Date | undefined };
+
 /** A card that bobs gently. The theme's reduced-motion rule stops the keyframe. */
 function Floating({
 	children,
@@ -52,7 +56,7 @@ function Floating({
 
 function SignInCard() {
 	return (
-		<Card className="w-full shadow-[var(--elevation-large)]">
+		<Card shadow="lg" className="w-full">
 			<CardHeader>
 				<CardTitle>Welcome back</CardTitle>
 				<CardDescription>Sign in to your workspace.</CardDescription>
@@ -85,7 +89,7 @@ function SignInCard() {
 
 function TabsCard() {
 	return (
-		<Card size="sm" className="w-full shadow-[var(--elevation-medium)]">
+		<Card size="sm" className="w-full">
 			<CardContent>
 				<Tabs defaultValue="overview">
 					<TabsList className="w-full">
@@ -111,11 +115,13 @@ function TabsCard() {
 function TeamCard() {
 	const [progress, setProgress] = React.useState([68]);
 	return (
-		<Card size="sm" className="w-full shadow-[var(--elevation-medium)]">
+		<Card size="sm" className="w-full">
 			<CardHeader>
 				<div className="flex items-center justify-between">
 					<CardTitle>Launch sprint</CardTitle>
-					<Badge variant="success">On track</Badge>
+					<Badge variant="flat" tone="success">
+						On track
+					</Badge>
 				</div>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-4">
@@ -154,7 +160,7 @@ function TeamCard() {
 
 function ActionsCard() {
 	return (
-		<Card size="sm" className="w-full shadow-[var(--elevation-medium)]">
+		<Card size="sm" className="w-full">
 			<CardHeader>
 				<CardTitle>Try the motion</CardTitle>
 				<CardDescription>Everything here is a real, working component.</CardDescription>
@@ -195,26 +201,63 @@ function ActionsCard() {
 					</DialogContent>
 				</Dialog>
 				<div className="flex w-full flex-wrap gap-1.5 pt-1">
-					<Badge variant="primary">Primary</Badge>
-					<Badge variant="secondary">Secondary</Badge>
-					<Badge variant="success">Success</Badge>
-					<Badge variant="warning">Warning</Badge>
+					<Badge variant="solid" tone="primary">
+						Solid
+					</Badge>
+					<Badge variant="flat" tone="secondary">
+						Flat
+					</Badge>
+					<Badge variant="bordered" tone="success">
+						Bordered
+					</Badge>
+					<Badge variant="dot" tone="warning">
+						Dot
+					</Badge>
 				</div>
 			</CardContent>
 		</Card>
 	);
 }
 
-/** The live collage under the hero: four cards of working components, gently floating. */
+function ScheduleCard() {
+	// Fixed dates: anything derived from "now" would differ between the prerender and the client.
+	const [range, setRange] = React.useState<DateRange | undefined>({
+		from: new Date(2026, 11, 8),
+		to: new Date(2026, 11, 12)
+	});
+	return (
+		<Card size="sm" className="w-full">
+			<CardHeader>
+				<CardTitle>Release window</CardTitle>
+				<CardDescription>Pick the days the freeze covers.</CardDescription>
+			</CardHeader>
+			<CardContent className="flex justify-center">
+				<Calendar
+					mode="range"
+					selected={range}
+					onSelect={setRange}
+					defaultMonth={new Date(2026, 11, 1)}
+				/>
+			</CardContent>
+		</Card>
+	);
+}
+
+/** The live collage under the hero: five cards of working components, gently floating. */
 export function Showcase() {
 	return (
 		<div className="grid w-full items-start gap-5 md:grid-cols-3">
 			<Floating delay="0s" className="md:mt-10">
 				<TeamCard />
 			</Floating>
-			<Floating delay="-2s">
-				<SignInCard />
-			</Floating>
+			<div className="flex flex-col gap-5">
+				<Floating delay="-2s">
+					<SignInCard />
+				</Floating>
+				<Floating delay="-4s">
+					<ScheduleCard />
+				</Floating>
+			</div>
 			<div className="flex flex-col gap-5 md:mt-16">
 				<Floating delay="-1s">
 					<TabsCard />

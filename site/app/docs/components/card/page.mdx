@@ -4,6 +4,8 @@ import Dividers from '@/content/examples/card/dividers';
 import Media from '@/content/examples/card/media';
 import Form from '@/content/examples/card/form';
 import Controlled from '@/content/examples/card/controlled';
+import Shadows from '@/content/examples/card/shadows';
+import Pressable from '@/content/examples/card/pressable';
 
 export const metadata = { title: 'Card' };
 
@@ -36,6 +38,22 @@ export const metadata = { title: 'Card' };
 
 <Example name="card/sizes">
 	<Sizes />
+</Example>
+
+## Shadows
+
+`shadow` picks one of the theme's layered elevations. `md` is the default.
+
+<Example name="card/shadows">
+	<Shadows />
+</Example>
+
+## Pressable
+
+`isPressable` adds the press scale and a focus ring, and `isHoverable` a hover tint. They only style the card: pass `asChild` and render a `<button>` or `<a>` so it takes focus and works from the keyboard.
+
+<Example name="card/pressable">
+	<Pressable />
 </Example>
 
 ## Dividers

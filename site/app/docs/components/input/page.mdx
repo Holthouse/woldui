@@ -4,6 +4,8 @@ import States from '@/content/examples/input/states';
 import WithField from '@/content/examples/input/with-field';
 import WithButton from '@/content/examples/input/with-button';
 import Controlled from '@/content/examples/input/controlled';
+import Variants from '@/content/examples/input/variants';
+import Sizes from '@/content/examples/input/sizes';
 
 export const metadata = { title: 'Input' };
 
@@ -21,6 +23,22 @@ export const metadata = { title: 'Input' };
 </Example>
 
 Every input needs a label. A `Label` with a matching `htmlFor` is the minimum; the [Field atom](/docs/atoms/field/) is the full unit.
+
+## Variants
+
+HeroUI's four looks. `flat` is the default; `underlined` keeps only a bottom rule. They match Select's trigger, so the two sit side by side.
+
+<Example name="input/variants">
+	<Variants />
+</Example>
+
+## Sizes
+
+`size` is `sm`, `default` or `lg`: 32, 40 and 48px. A number still sets the native `size` attribute.
+
+<Example name="input/sizes">
+	<Sizes />
+</Example>
 
 ## Types
 

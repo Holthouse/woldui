@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@woldui/react/components/ui/button';
 import { CodeBlock } from '@/components/docs/code-block';
 import { Features } from '@/components/landing/features';
+import { Gallery } from '@/components/landing/gallery';
 import { Hero } from '@/components/landing/hero';
 import { InView } from '@/components/landing/in-view';
 import { Showcase } from '@/components/landing/showcase';
@@ -56,6 +57,17 @@ export default function Home() {
 						description="Sixty-plus components that look right out of the box and behave right under a keyboard, a screen reader or reduced motion."
 					/>
 					<Features nextSnippet={<CodeBlock code={nextSnippet} />} />
+				</InView>
+			</section>
+
+			<section id="gallery" className="scroll-mt-20 px-4 py-20 sm:px-6">
+				<InView className="mx-auto flex max-w-6xl flex-col gap-12">
+					<SectionHeading
+						eyebrow="Components"
+						title="HeroUI's look, across the whole library"
+						description="Every component shares the same soft radii, tonal scales and layered shadows. These are live: click, toggle and type."
+					/>
+					<Gallery />
 				</InView>
 			</section>
 

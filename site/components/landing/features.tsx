@@ -83,8 +83,12 @@ function AccessibleDemo() {
 		<div className="flex flex-col gap-3">
 			<Input aria-label="Try tabbing here" placeholder="Press Tab to see the focus ring" />
 			<div className="flex flex-wrap gap-1.5">
-				<Badge variant="success">axe on every story</Badge>
-				<Badge variant="primary">Radix keyboard support</Badge>
+				<Badge variant="flat" tone="success">
+					axe on every story
+				</Badge>
+				<Badge variant="flat" tone="primary">
+					Radix keyboard support
+				</Badge>
 			</div>
 		</div>
 	);
