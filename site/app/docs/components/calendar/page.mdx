@@ -20,6 +20,8 @@ export const metadata = { title: 'Calendar' };
 
 `mode="single"` selects one day. Pass `defaultMonth` so the calendar opens on the month you expect rather than on today.
 
+The calendar brings its own surface, a raised panel with the month in a header above round, 32px days. The selected day is a solid primary circle and today is shown in primary text. `buttonVariant` sets the look of the previous and next buttons, and defaults to a borderless `ghost`.
+
 ## Range
 
 `mode="range"` selects a start and an end day. `numberOfMonths` shows several months side by side.

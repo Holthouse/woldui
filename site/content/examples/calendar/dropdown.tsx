@@ -16,7 +16,6 @@ export default function CalendarDropdown() {
 			startMonth={new Date(2020, 0, 1)}
 			endMonth={new Date(2030, 11, 1)}
 			disabled={{ dayOfWeek: [0, 6] }}
-			className="rounded-lg border border-border"
 		/>
 	);
 }

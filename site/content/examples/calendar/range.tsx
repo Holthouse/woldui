@@ -18,7 +18,6 @@ export default function CalendarRange() {
 			onSelect={setRange}
 			numberOfMonths={2}
 			defaultMonth={new Date(2026, 8, 1)}
-			className="rounded-lg border border-border"
 		/>
 	);
 }
