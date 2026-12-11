@@ -103,7 +103,7 @@ function Calendar({
           defaultClassNames.dropdown
         ),
         caption_label: cn(
-          "text-small font-medium text-default-500 select-none",
+          "text-sm font-medium text-default-500 select-none",
           captionLayout === "label"
             ? ""
             : "flex items-center gap-1 rounded-(--cell-radius) text-sm text-foreground [&>svg]:size-3.5 [&>svg]:text-default-500",
@@ -112,7 +112,7 @@ function Calendar({
         month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
         weekdays: cn("flex", defaultClassNames.weekdays),
         weekday: cn(
-          "flex-1 rounded-(--cell-radius) text-small font-medium text-default-500 select-none",
+          "flex-1 rounded-(--cell-radius) text-sm font-medium text-default-500 select-none",
           defaultClassNames.weekday
         ),
         week: cn("mt-1 flex w-full", defaultClassNames.week),
@@ -121,7 +121,7 @@ function Calendar({
           defaultClassNames.week_number_header
         ),
         week_number: cn(
-          "text-small text-default-500 select-none",
+          "text-sm text-default-500 select-none",
           defaultClassNames.week_number
         ),
         day: cn(
