@@ -79,11 +79,8 @@ export const metadata = { title: '<Title>' };
 
 ## Sources to reuse
 
-- **DanBudget's gallery** (read only, do not modify):
-  `C:\Users\Rick\Documents\github\DanBudget\apps\frontend\src\components\design\gallery\*.tsx`.
-  - Each `<Specimen name="X">` block is a working example of component X. Adapt it into
-    `usage.tsx`, rewriting any budget/money copy to neutral copy.
-  - `gallery-shell.tsx` (Specimen) is not part of the library: don't import it.
+- **Existing examples** in `content/examples/`, for the shape and length to aim for.
+  `button/` and `dialog/` are good flagship references.
 - **Storybook stories** in `src/**/*.stories.tsx`, for the atoms and states.
 - **`docs/guidelines.md`** for the theme, accessibility and motion rules. The Field atom's
   error contract is documented there.
