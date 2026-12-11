@@ -7,6 +7,23 @@ import { Dialog as SheetPrimitive } from "radix-ui"
 import { Button } from "@woldui/react/components/ui/button"
 import { XIcon } from "lucide-react"
 
+/*
+ * RETHEMED to the HeroUI v2 drawer. See docs/guidelines.md#theme.
+ *
+ * A sheet is a drawer that slides from an edge. HeroUI's drawer keeps the modal's
+ * surface (content1, shadow-large) and rounds only the corners facing the page, so the
+ * panel stays flush with the edge it comes from. The backdrop axis matches Dialog's
+ * (opaque, blur, transparent). The slide timing is unchanged.
+ */
+
+type SheetBackdrop = "transparent" | "opaque" | "blur"
+
+const sheetBackdropClasses: Record<SheetBackdrop, string> = {
+  transparent: "bg-transparent",
+  opaque: "bg-black/50",
+  blur: "bg-black/30 backdrop-blur-md backdrop-saturate-150",
+}
+
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
@@ -31,13 +48,18 @@ function SheetPortal({
 
 function SheetOverlay({
   className,
+  backdrop = "opaque",
   ...props
-}: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
+}: React.ComponentProps<typeof SheetPrimitive.Overlay> & {
+  backdrop?: SheetBackdrop
+}) {
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
+      data-backdrop={backdrop}
       className={cn(
-        "fixed inset-0 z-50 bg-black/50 duration-[250ms] ease-[cubic-bezier(0.36,0.66,0.4,1)] supports-backdrop-filter:backdrop-blur-md data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 z-50 duration-[250ms] ease-[cubic-bezier(0.36,0.66,0.4,1)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        sheetBackdropClasses[backdrop],
         className
       )}
       {...props}
@@ -50,19 +72,21 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  backdrop = "opaque",
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
+  backdrop?: SheetBackdrop
 }) {
   return (
     <SheetPortal>
-      <SheetOverlay />
+      <SheetOverlay backdrop={backdrop} />
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col bg-popover bg-clip-padding text-xs/relaxed text-popover-foreground shadow-lg transition duration-[250ms] ease-[cubic-bezier(0.36,0.66,0.4,1)] ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
+          "fixed z-50 flex flex-col bg-content1 text-sm text-foreground shadow-large transition duration-[250ms] ease-[cubic-bezier(0.36,0.66,0.4,1)] ease-in-out outline-none data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:rounded-t-lg data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:rounded-r-lg data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:rounded-l-lg data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:rounded-b-lg data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
           className
         )}
         {...props}
@@ -72,11 +96,10 @@ function SheetContent({
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <Button
               variant="ghost"
-              className="absolute top-4 right-4"
+              className="absolute top-2 end-2 rounded-full text-foreground active:bg-default-200"
               size="icon-sm"
             >
-              <XIcon
-              />
+              <XIcon />
               <span className="sr-only">Close</span>
             </Button>
           </SheetPrimitive.Close>
@@ -113,10 +136,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn(
-        "font-heading text-sm font-medium text-foreground",
-        className
-      )}
+      className={cn("text-base font-semibold text-foreground", className)}
       {...props}
     />
   )
@@ -129,7 +149,7 @@ function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("text-xs/relaxed text-muted-foreground", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   )
@@ -145,3 +165,4 @@ export {
   SheetTitle,
   SheetDescription,
 }
+export type { SheetBackdrop }
