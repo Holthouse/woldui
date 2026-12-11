@@ -1,6 +1,7 @@
 import Usage from '@/content/examples/avatar/usage';
 import Sizes from '@/content/examples/avatar/sizes';
 import Group from '@/content/examples/avatar/group';
+import Tones from '@/content/examples/avatar/tones';
 
 export const metadata = { title: 'Avatar' };
 
@@ -32,10 +33,18 @@ export const metadata = { title: 'Avatar' };
 
 ## Sizes
 
-`size` is `sm`, `default` or `lg`. `AvatarBadge` pins a status dot to the corner and scales with the avatar; it is `bg-primary` unless you pass a colour.
+`size` is `sm`, `default` (40px) or `lg` (56px), and `radius` is `none`, `sm`, `md`, `lg` or `full`. `AvatarBadge` pins a status dot to the corner and scales with the avatar; it is `bg-primary` unless you pass a colour.
 
 <Example name="avatar/sizes">
 	<Sizes />
+</Example>
+
+## Tones and rings
+
+`tone` tints the fallback: a 100 surface with a 700 label, so initials stay legible in every colour. `isBordered` draws a two-pixel ring in the same tone.
+
+<Example name="avatar/tones">
+	<Tones />
 </Example>
 
 ## Group
