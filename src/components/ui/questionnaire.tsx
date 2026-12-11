@@ -103,10 +103,11 @@ function QuestionnaireChoices({
 /*
  * RETHEMED to HeroUI's radio and checkbox card. See docs/guidelines.md#theme.
  *
- * A choice is a card, not a bare row: a large-radius surface with a 2px border that
- * becomes primary when selected and takes a primary-50 fill, as HeroUI's card selection
- * does. The indicator is a radio dot or a checkbox tick, in primary when checked. Hover
- * is a default-100 fill, and a press scales the card as Button does.
+ * A choice is a card, not a bare row: a large-radius surface with a 2px border. Selecting
+ * it turns the border primary and nothing else, as HeroUI's radio and checkbox do
+ * (checked to border-primary, checked to bg-primary on the control; HeroUI v2.4.26). The
+ * indicator is a radio dot or a checkbox tick. Hover is a default-100 fill on unselected
+ * choices, and a press scales the card as Button does.
  *
  * Motion is CSS on --motion-fast, and reduced motion removes it.
  */
@@ -119,7 +120,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border-2 border-default-200 bg-content1 px-3 py-2.5 text-start text-sm/relaxed text-foreground outline-none select-none transition-[background-color,border-color,transform] duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] motion-reduce:transition-none hover:bg-default-100 active:scale-[var(--motion-press-scale)] has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-2 has-[>input:focus-visible]:ring-ring/30 data-invalid:border-danger-300 data-checked:border-primary data-checked:bg-primary-50 data-checked:hover:bg-primary-100",
+        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border-2 border-default-200 bg-content1 px-3 py-2.5 text-start text-sm/relaxed text-foreground outline-none select-none transition-[background-color,border-color,transform] duration-[var(--motion-fast)] ease-[var(--motion-ease-out)] motion-reduce:transition-none hover:bg-default-100 active:scale-[var(--motion-press-scale)] has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-2 has-[>input:focus-visible]:ring-ring/30 data-invalid:border-danger-300 data-checked:border-primary data-checked:hover:bg-content1",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
