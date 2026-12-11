@@ -75,7 +75,7 @@ const toggleVariants = cva(
       { variant: "flat", tone: "secondary", class: "bg-secondary-100 text-secondary-700 hover:bg-secondary-200 data-[state=on]:bg-secondary data-[state=on]:text-secondary-foreground" },
       { variant: "flat", tone: "success", class: "bg-success-100 text-success-700 hover:bg-success-200 data-[state=on]:bg-success data-[state=on]:text-success-foreground" },
       { variant: "flat", tone: "warning", class: "bg-warning-100 text-warning-700 hover:bg-warning-200 data-[state=on]:bg-warning data-[state=on]:text-warning-foreground" },
-      { variant: "flat", tone: "danger", class: "bg-danger-100 text-danger-700 hover:bg-danger-200 data-[state=on]:bg-danger-600 data-[state=on]:text-danger-foreground" },
+      { variant: "flat", tone: "danger", class: "bg-danger-100 text-danger-700 hover:bg-danger-200 data-[state=on]:bg-danger-600 data-[state=on]:text-danger-foreground dark:data-[state=on]:bg-danger-300" },
 
       // --- bordered: outlined at rest; pressed takes the tone's border and wash
       { variant: "bordered", tone: "default", class: "border-default-500 text-foreground hover:bg-default-100 data-[state=on]:border-default-500 data-[state=on]:bg-default-100" },
@@ -91,7 +91,7 @@ const toggleVariants = cva(
       { variant: "solid", tone: "secondary", class: "bg-default-200 text-foreground hover:opacity-[var(--motion-hover-opacity)] data-[state=on]:bg-secondary data-[state=on]:text-secondary-foreground" },
       { variant: "solid", tone: "success", class: "bg-default-200 text-foreground hover:opacity-[var(--motion-hover-opacity)] data-[state=on]:bg-success data-[state=on]:text-success-foreground" },
       { variant: "solid", tone: "warning", class: "bg-default-200 text-foreground hover:opacity-[var(--motion-hover-opacity)] data-[state=on]:bg-warning data-[state=on]:text-warning-foreground" },
-      { variant: "solid", tone: "danger", class: "bg-default-200 text-foreground hover:opacity-[var(--motion-hover-opacity)] data-[state=on]:bg-danger-600 data-[state=on]:text-danger-foreground" },
+      { variant: "solid", tone: "danger", class: "bg-default-200 text-foreground hover:opacity-[var(--motion-hover-opacity)] data-[state=on]:bg-danger-600 data-[state=on]:text-danger-foreground dark:data-[state=on]:bg-danger-300" },
     ],
 
     defaultVariants: {
