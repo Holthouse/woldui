@@ -41,9 +41,11 @@ export default function DialogForm() {
 						<DialogTitle>New project</DialogTitle>
 						<DialogDescription>Give it a name your team will recognise.</DialogDescription>
 					</DialogHeader>
-					<Field label="Name" error={error}>
-						{(props) => <Input {...props} name="name" placeholder="Website redesign" />}
-					</Field>
+					<div className="px-6">
+						<Field label="Name" error={error}>
+							{(props) => <Input {...props} name="name" placeholder="Website redesign" />}
+						</Field>
+					</div>
 					<DialogFooter>
 						<DialogClose asChild>
 							<Button type="button" variant="bordered">
